@@ -3,6 +3,7 @@
 
 let scuderie
 const tbody = document.getElementsByTagName("tbody")[0]
+const btnTutti = document.querySelector("#divNazioni button")
 
 loadData()
 //console.log(scuderie)
@@ -88,10 +89,49 @@ function creaRigaTabella(... params){
             let span = document.createElement("span")
             span.textContent = params[i]
             td.append(span)
+            span.addEventListener("click", function(){
+                visualizzaDettagli(params[3], params[1])
+            })
         }
         else{
             td.textContent = params[i]
         }
         tr.append(td)
     }
+}
+
+// gestione tutti
+btnTutti.addEventListener("click", function(){
+    lstScuderie.selectedIndex = - 1
+    const chks = divNazioni.querySelectorAll("input[type=checkbox]:checked")
+    for (const chk of chks) {
+        chk.checked = false
+    }
+    caricaTabella()
+})
+
+//dettagli
+function visualizzaDettagli(nomeScuderia, nomePilota){
+    const scuderia = scuderie[nomeScuderia]
+    const pilota = scuderia.piloti.find(function(pilota){
+        return pilota.nome == nomePilota
+    })
+    divDettagli.innerHTML = ""
+    divDettagli.
+
+    //immagine
+    const img = document.createElement("img")
+    divDettagli.append(img)
+    img.src = `./img/${pilota.nome}.jpg`
+    img.onerror = function(){
+        img.src = "./img/user.png"
+    }
+
+    const div = document.createElement("div")
+    divDettagli.append(div)
+
+    const p = document.createElement("p")
+    divDettagli.append(p)
+    p.innerHTML = `<b>${pilota.numero}-${pilota.nome}</b>`
+
 }
