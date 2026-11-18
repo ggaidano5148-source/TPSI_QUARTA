@@ -117,7 +117,7 @@ function visualizzaDettagli(nomeScuderia, nomePilota){
         return pilota.nome == nomePilota
     })
     divDettagli.innerHTML = ""
-    divDettagli.
+    divDettagli
 
     //immagine
     const img = document.createElement("img")
